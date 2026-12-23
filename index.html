@@ -44,21 +44,22 @@
 
 <main id="game" class="screen" hidden>
   <header>
-    <div id="foes"></div>
-    <div id="pile" aria-label="남은 패"></div>
+    <strong id="brand">자개패</strong>
+    <div id="pile"></div>
     <button id="menu" aria-label="메뉴">메뉴</button>
   </header>
+  <div id="foes"></div>
+  <p id="log"></p>
   <div id="table"></div>
   <div id="line"><div id="clock" hidden></div><p id="msg" aria-live="polite"></p></div>
-  <section id="tray">
-    <div id="hand"></div>
-  </section>
   <footer>
     <button class="btn sm" id="sort">무늬순</button>
-    <button class="btn sm" id="undo">되돌리기</button>
     <button class="btn sm" id="hint">힌트</button>
+    <button class="btn sm" id="undo">되돌리기</button>
+    <button class="btn sm" id="reset">초기화</button>
     <button class="btn main" id="done">한 장 뽑기</button>
   </footer>
+  <section id="tray"><div id="hand"></div></section>
 </main>
 
 <div id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" id="panel"></div></div>

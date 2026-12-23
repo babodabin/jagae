@@ -95,10 +95,11 @@
     fresh.clear(); sel.clear(); tip = null;
     const id = R.draw(g);
     if (id !== null) { fresh.add(id); from = 'pile'; note = pre + '한 장 뽑았어요'; } else note = pre + '차례를 넘겼어요';
+    addLog(id !== null ? '나: 한 장 뽑음' : '나: 넘김');
     clack(1, 600); next();
   }
   const state = () => R.checkTurn(g.table, work.table, g.players[0].hand, g.players[0].opened);
-  const changed = () => undo.length > 0;
+  const changed = () => work.hand.length !== g.players[0].hand.length || JSON.stringify(work.table) !== JSON.stringify(g.table);
 
   function render() {
     const old = {};
@@ -112,12 +113,13 @@
       d.innerHTML = `<b>${p.name}</b><span>${p.hand.length}장${p.opened || g.players.length > 3 ? '' : ', 등록 전'}</span>`;
       $('foes').append(d);
     });
-    $('pile').innerHTML = `<b>${g.pile.length}</b>남은 패`;
+    $('pile').innerHTML = `남은 패<b>${g.pile.length}</b>`;
+    $('log').textContent = (g.log || []).join(', ');
 
     const box = $('table'), had = new Set(g.table.flat()); box.innerHTML = '';
     const own = my ? R.owners(g.table, g.own, T, 0) : (g.own || []), zones = {};
     const zone = o => {
-      if (!zones[o]) { const z = zones[o] = document.createElement('div'); z.className = 'zone' + (o ? '' : ' me'); z.innerHTML = `<h4>${o ? g.players[o].name : '내 조합'}</h4>`; }
+      if (!zones[o]) { const z = zones[o] = document.createElement('div'); z.className = 'zone' + (o ? '' : ' me'); if (!o) z.innerHTML = '<h4>내 조합</h4>'; else z.setAttribute('aria-label', g.players[o].name + ' 조합'); }
       return zones[o];
     };
     T.forEach((s, i) => {
@@ -135,7 +137,8 @@
     if (my && sel.size) { const d = document.createElement('div'); d.className = 'drop'; d.textContent = '여기에 새 조합'; zone(0).append(d); }
     else if (!T.length) { const d = document.createElement('div'); d.className = 'empty'; d.innerHTML = '아직 놓인 패가 없어요<br>패를 골라 여기를 누르세요'; box.append(d); }
 
-    [1, 2, 3, 0].forEach(o => { if (zones[o]) box.append(zones[o]); });
+    if (T.length) { const c = document.createElement('div'); c.className = 'cols'; g.players.forEach((p, o) => { if (o) c.append(zone(o)); }); box.append(c); }
+    if (zones[0]) box.append(zones[0]);
 
     const hand = $('hand'); hand.innerHTML = '';
     sorted(H).forEach(id => {
@@ -153,7 +156,8 @@
     $('msg').textContent = m;
     $('done').textContent = my && changed() ? '차례 마치기' : g.pile.length ? '한 장 뽑기' : '넘기기';
     $('done').disabled = !my || (changed() && !st.ok);
-    $('undo').disabled = !my || !changed();
+    $('undo').disabled = !my || !undo.length;
+    $('reset').disabled = !my || !changed();
     $('hint').disabled = !my;
     $('hint').textContent = tip ? '대신 놓기' : '힌트';
     $('sort').textContent = cfg.sort === 'num' ? '무늬순' : '숫자순';
@@ -175,8 +179,10 @@
     const W = $('tray').clientWidth, rows = n <= 20 ? 2 : n <= 33 ? 3 : 4, c = Math.max(8, Math.ceil(n / rows));
     $('hand').style.setProperty('--w', Math.max(22, Math.min(50, Math.floor((W - (c - 1) * 4) / c))) + 'px');
     const box = $('table');
-    for (let w = innerWidth > 700 ? 46 : 38; w >= 24; w -= 2) { box.style.setProperty('--w', w + 'px'); if (box.scrollHeight <= box.clientHeight) break; }
+    for (let w = innerWidth > 700 ? 46 : 38; w >= 22; w -= 2) { box.style.setProperty('--w', w + 'px'); if (box.scrollHeight <= box.clientHeight) break; }
   }
+  /* 최근 진행 3개 */
+  function addLog(t) { g.log = (g.log || []).concat(t).slice(-3); }
   function say(t) { note = t; $('msg').textContent = t; }
 
   /* 패 옮기기: to = 조합 번호 | 'new' | 'hand' */
@@ -270,7 +276,7 @@
         fresh = new Set(mv.played); from = who; flying = mv.played.length; clack(mv.played.length);
         note = `${p.name}: ${mv.played.length}장 놓음${wasOpen ? '' : ' (첫 등록)'}`;
       } else { R.draw(g); fresh.clear(); note = `${p.name}: ${had ? '한 장 뽑음' : '넘김'}`; clack(1, 600); }
-      next();
+      addLog(note); next();
     }, SPEED[cfg.speed].think + extra);
   }
   $('done').onclick = () => {
@@ -278,17 +284,22 @@
     fresh.clear();
     if (changed()) {
       const c = R.commit(g, work.table); if (!c.ok) return say(c.msg);
-      note = `${c.played.length}장 놓았어요`; clack(c.played.length);
+      note = `${c.played.length}장 놓았어요`; addLog(`나: ${c.played.length}장 놓음`); clack(c.played.length);
     } else return drawOne('');
     sel.clear(); tip = null; next();
   };
   $('undo').onclick = () => { if (mine() && undo.length) { work = JSON.parse(undo.pop()); sel.clear(); tip = null; note = ''; render(); } };
+  $('reset').onclick = () => {
+    if (!mine() || !undo.length) return;
+    undo.push(JSON.stringify(work)); work = { table: g.table.map(s => s.slice()), hand: g.players[0].hand.slice() };
+    sel.clear(); tip = null; note = '이번 차례를 처음으로 돌렸어요'; render();
+  };
   $('sort').onclick = () => { cfg.sort = cfg.sort === 'num' ? 'suit' : 'num'; store('cfg', cfg); render(); };
   $('hint').onclick = () => {
     if (!mine() || Date.now() - hintAt < 400) return;
     hintAt = Date.now();
     if (tip) { const t = tip; undo.push(JSON.stringify(work)); work = { table: t.table, hand: t.hand }; tip = null; sel.clear(); note = ''; clack(t.played.length); return render(); }
-    if (changed()) { undo = [undo[0]]; work = JSON.parse(undo.pop()); }
+    if (changed()) { undo.push(JSON.stringify(work)); work = { table: g.table.map(s => s.slice()), hand: g.players[0].hand.slice() }; }
     sel.clear();
     tip = R.findMove(g.table, g.players[0].hand, g.players[0].opened, 'hard');
     note = tip ? `분홍 테두리 ${tip.played.length}장을 놓을 수 있어요` : '찾은 수가 없어요. 한 장 뽑으세요';

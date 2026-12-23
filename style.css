@@ -30,24 +30,29 @@ h1{margin:0;font-size:62px;line-height:1.05;letter-spacing:-.02em;font-weight:70
 .stat{margin:0;text-align:center;color:var(--mut);font-size:14px;min-height:18px}
 
 header{display:flex;align-items:center;gap:8px;min-height:46px}
-#foes{flex:1;display:flex;gap:6px;min-width:0}
-.foe{flex:1;max-width:150px;padding:5px 9px;border-radius:9px;border:1px solid var(--line);line-height:1.25;font-size:14px;white-space:nowrap}
+#brand{flex:1;font:700 21px/1 "AppleMyungjo","Nanum Myeongjo",Batang,serif;color:#e6dccd}
+#foes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+#log{margin:0;min-height:22px;padding:5px 2px 0;font-size:13px;line-height:17px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foe{padding:5px 9px;border-radius:9px;border:1px solid var(--line);line-height:1.25;font-size:14px;white-space:nowrap}
 .foe{min-width:0}.foe.wait{border-style:dashed}
 .foe b{display:block;font-weight:600}.foe span{color:var(--mut);font-size:13px}
 .foe.now{border-color:#a9d8cf;background:#15211f}
 .foe.few span{color:#ff9d8f}
-#pile{font-size:13px;color:var(--mut);text-align:center;line-height:1.25;white-space:nowrap}#pile b{display:block;color:var(--fg);font-size:16px}
+#pile{font-size:13px;color:var(--mut);line-height:1.25;white-space:nowrap}#pile b{margin-left:5px;color:var(--fg);font-size:16px}
 #clock{min-width:40px;text-align:center;font:700 19px/1 var(--num);font-variant-numeric:tabular-nums lining-nums}
 #clock.hurry{color:#ff9d8f}
 #menu{min-height:44px;padding:0 8px;font-size:14px;color:var(--mut)}
 
-#table{--w:38px;flex:1;min-height:0;margin:8px 0 0;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:9px;
+#table{--w:38px;flex:1;min-height:0;margin:5px 0 0;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:9px;
   border:1px solid #39292c;border-radius:12px;background:radial-gradient(120% 80% at 50% 0,#2a1c1f,#171012 75%)}
 .zone{flex:none;display:flex;flex-wrap:wrap;gap:5px 7px}
+.cols{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.cols .zone{align-content:flex-start;padding:0}
+.cols .zone+.zone{border-top:0;border-left:1px solid var(--line);padding:0 0 0 5px}
 .zone h4{width:100%;margin:0;font-size:13px;line-height:1.3;font-weight:500;color:var(--mut)}
 .zone+.zone{border-top:1px solid var(--line);padding-top:6px}
-.zone.me{margin-top:auto}
-.set{display:flex;gap:2px;padding:3px;border-radius:calc(var(--w)*.2 + 3px);border:1px solid transparent;touch-action:none}
+.zone.me{margin-top:auto;border-top:1px solid var(--line);padding-top:6px}
+.set{display:flex;flex-wrap:wrap;max-width:100%;gap:2px;padding:3px;border-radius:calc(var(--w)*.2 + 3px);border:1px solid transparent;touch-action:none}
 .set.bad{border:1px dashed #e58a7b;background:rgba(229,138,123,.1)}
 .set.new:not(.bad){border-color:rgba(169,216,207,.5)}
 .set.over,#hand.over{outline:2px solid #a9d8cf}
@@ -71,11 +76,11 @@ header{display:flex;align-items:center;gap:8px;min-height:46px}
 
 #line{display:flex;align-items:center;gap:8px}
 #msg{flex:1;margin:0;min-height:36px;padding:8px 2px;font-size:15px;line-height:1.3;text-align:center;color:var(--fg)}
-#tray{border-top:1px solid var(--line);padding:12px 0}
+#tray{padding:14px 0 0}
 #hand{--w:42px;display:flex;flex-wrap:wrap;gap:6px 4px;justify-content:center;min-height:calc(var(--w)*1.36);border-radius:8px}
 footer{display:flex;gap:6px}
-.btn.sm{padding:0 9px;font-size:14px;font-weight:500;white-space:nowrap}
-footer .main{flex:1;padding:0 8px;white-space:nowrap}
+.btn.sm{padding:0 6px;font-size:13px;font-weight:500;white-space:nowrap}
+footer .main{flex:1;padding:0 4px;font-size:15px;white-space:nowrap}
 
 #sheet{position:fixed;inset:0;z-index:60;background:rgba(5,3,4,.72);display:flex;align-items:flex-end;justify-content:center}
 .panel{width:100%;max-width:480px;max-height:88%;overflow-y:auto;background:#1c1416;border:1px solid var(--line);border-radius:16px 16px 0 0;
