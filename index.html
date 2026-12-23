@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0d0a0b">
+<meta name="apple-mobile-web-app-title" content="자개패">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>자개패</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="nacre" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6efe2"/><stop offset=".3" stop-color="#a9d8cf"/><stop offset=".55" stop-color="#e3b9d3"/><stop offset=".78" stop-color="#b9c6ee"/><stop offset="1" stop-color="#f3e7c4"/>
+    </linearGradient>
+    <symbol id="s0" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="6.4" r="4.3"/><circle cx="17.4" cy="10.3" r="4.3"/><circle cx="15.3" cy="16.7" r="4.3"/><circle cx="8.7" cy="16.7" r="4.3"/><circle cx="6.6" cy="10.3" r="4.3"/></g><circle cx="12" cy="12" r="2.3" fill="#fff6dc"/></symbol>
+    <symbol id="s1" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 22C8.5 15 9 8 12 1.500C15 8 15.500 15 12 22Z"/><path d="M11 21C5.500 18.500 2.500 13.500 2 7.500C7 10 10.500 15 11 21Z"/><path d="M13 21C18.500 18.500 21.500 13.500 22 7.500C17 10 13.500 15 13 21Z"/></g></symbol>
+    <symbol id="s2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 7.500q5-5 10 0t10 0"/><path d="M2 13q5-5 10 0t10 0"/><path d="M2 18.500q5-5 10 0t10 0"/></g></symbol>
+    <symbol id="s3" viewBox="0 0 24 24"><path fill="currentColor" d="M15.500 2.500A10 10 0 1 0 21.500 16 8.300 8.300 0 0 1 15.500 2.500Z"/></symbol>
+    <symbol id="crane" viewBox="0 0 48 48"><path fill="#5d5566" d="M22 27C16 20 9 13 3 11c4 9 9 16 16 20Z"/><path fill="#7c7488" d="M24 27C25 18 30 9 38 4c1 10-3 19-9 25Z"/><path fill="#39333f" d="M16 31c5-5 12-5 17-2 4-1 7-4 9-8l4 1-4 1c-2 6-6 9-11 10-5 3-10 2-15-2Z"/><path fill="#39333f" d="M18 32 4 40l15-4Z"/><circle cx="42" cy="21" r="1.900" fill="#c2293f"/></symbol>
+  </defs>
+</svg>
+
+<main id="home" class="screen">
+  <svg class="branch" viewBox="0 0 390 345" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><g id="branch"></g></svg>
+  <h1>자개패</h1>
+  <p class="lead">열두 달 숫자 패를 이어 손을 먼저 비우세요</p>
+  <div class="opts">
+    <div class="opt"><span id="lbCnt">상대</span><div class="seg" id="segCnt" role="group" aria-labelledby="lbCnt"><button data-v="1">1명</button><button data-v="2">2명</button><button data-v="3">3명</button></div></div>
+    <div class="opt"><span id="lbLvl">실력</span><div class="seg" id="segLvl" role="group" aria-labelledby="lbLvl"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="hard">고수</button></div></div>
+  </div>
+  <button class="btn main" id="resume" hidden>이어서 하기</button>
+  <button class="btn" id="start">새 판 시작</button>
+  <div class="links"><button class="link" id="howHome">놀이 방법</button><button class="link" id="setHome">설정</button></div>
+  <p class="stat" id="stat"></p>
+  <button class="ver" id="ver"></button>
+</main>
+
+<main id="game" class="screen" hidden>
+  <header>
+    <div id="foes"></div>
+    <div id="pile" aria-label="남은 패"></div>
+    <button id="menu" aria-label="메뉴">메뉴</button>
+  </header>
+  <div id="table"></div>
+  <div id="line"><div id="clock" hidden></div><p id="msg" aria-live="polite"></p></div>
+  <section id="tray">
+    <div id="hand"></div>
+  </section>
+  <footer>
+    <button class="btn sm" id="sort">무늬순</button>
+    <button class="btn sm" id="undo">되돌리기</button>
+    <button class="btn sm" id="hint">힌트</button>
+    <button class="btn main" id="done">한 장 뽑기</button>
+  </footer>
+</main>
+
+<div id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" id="panel"></div></div>
+<script src="version.js"></script>
+<script src="rules.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
